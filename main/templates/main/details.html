@@ -1,0 +1,81 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto mt-12 mb-16 p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-black via-gray-900 to-gray-800 border border-gray-800">
+  <div class="flex flex-col md:flex-row gap-8">
+    <div class="md:w-1/3 flex items-center justify-center">
+      {% if movie.image_upload %}
+        <img src="{{ movie.image_upload.url }}" alt="{{ movie.name }}" class="rounded-xl shadow-lg w-full max-w-xs object-cover">
+      {% else %}
+        <div class="w-full h-80 flex items-center justify-center bg-gray-700 rounded-xl text-gray-400">No Image</div>
+      {% endif %}
+    </div>
+    <div class="md:w-2/3">
+      <div class="text-center md:text-left">
+        <h2 class="cinematic-font text-4xl text-red-600 mb-2 tracking-wide">{{movie.name}}</h2>
+        <div class="flex flex-col md:flex-row md:items-center md:space-x-6 mb-4">
+          <span class="text-lg font-semibold">Average Rating: <span class="text-yellow-400">{{ average }}</span> / 10</span>
+        </div>
+        <h5 class="text-lg mb-6 text-gray-200">Description: {{movie.description}}</h5>
+        <div class="mb-4">
+          <span class="font-semibold text-gray-300">Genres:</span>
+          {% for genre in movie.genres.all %}
+            <span class="inline-block bg-red-800 text-white rounded-full px-3 py-1 text-sm font-semibold mr-2">{{ genre.name }}</span>
+          {% empty %}
+            <span class="text-gray-400">No genres</span>
+          {% endfor %}
+        </div>
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_superuser %}
+            <a href="{% url 'main:edit_movies' movie.id %}" class="btn btn-warning mr-2">Edit Movie</a>
+            <a href="{% url 'main:delete_movie' movie.id %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this?');">Delete Movie</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-2xl mx-auto mb-10 p-6 rounded-xl shadow-lg bg-gradient-to-br from-gray-900 via-black to-gray-800 border border-gray-800">
+  <h3 class="cinematic-font text-2xl text-red-600 text-center mb-4">Add Review</h3>
+  <form action="{% url 'main:add_review' movie.id %}" method="POST" class="space-y-4">
+    {% csrf_token %}
+    <textarea placeholder="Review" name="comment" id="comment" cols="30" rows="5" class="form-control bg-gray-800  rounded-lg p-3 focus:ring-2 focus:ring-red-600" style="resize:vertical;"></textarea>
+    <div class="flex items-center space-x-3">
+      <label for="rating" class="text-lg font-semibold">Rating:</label>
+      <input type="range" id="rangeInput" name="rating" min="0" max="10" value="0" step="0.1" oninput="amount.value=rangeInput.value" class="w-2/3 accent-red-600">
+      <output name="amount" id="amount" for="rangeInput" class="text-red-500 font-bold">0</output>
+    </div>
+    <div class="flex justify-center">
+      <input type="submit" class="btn btn-success px-8 py-2 rounded-full shadow-md hover:bg-white hover:text-red-600 transition font-bold uppercase tracking-wider" value="Add Review">
+    </div>
+  </form>
+</div>
+
+<div class="max-w-3xl mx-auto mb-10 p-6 rounded-xl shadow-lg bg-gradient-to-br from-gray-900 via-black to-gray-800 border border-gray-800">
+  <h3 class="cinematic-font text-2xl text-red-600 text-center mb-4">Reviews</h3>
+  <div class="space-y-6">
+    {% for review in reviews %}
+      <div class="bg-gray-800 rounded-lg shadow-md p-4 flex flex-col md:flex-row md:items-center md:space-x-6">
+        <div class="md:w-1/4 text-center mb-2 md:mb-0">
+          <h5 class="font-bold text-lg text-red-500">{{ review.user.username }}</h5>
+          <span class="block text-yellow-400 font-bold text-xl">{{ review.rating }}</span>
+          {% if request.user == review.user %}
+            <div class="mt-2 flex flex-col space-y-1">
+              <a href="{% url 'main:edit_review' movie.id review.id %}" class="btn btn-warning btn-sm rounded-full font-semibold">Edit</a>
+              <a href="{% url 'main:delete_review' movie.id review.id %}" class="btn btn-danger btn-sm rounded-full font-semibold" onclick="return confirm('Are you sure you want to delete this?');">Delete</a>
+            </div>
+          {% endif %}
+        </div>
+        <div class="md:w-3/4">
+          <p class="text-gray-200">{{ review.comment }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-center text-gray-400">No reviews yet.</div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

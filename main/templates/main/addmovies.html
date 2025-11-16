@@ -1,0 +1,67 @@
+{% extends 'main/base.html'  %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto mt-12 mb-16 p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-black via-gray-900 to-gray-800 border border-gray-800">
+  <div class="bg-gradient-to-r from-black via-gray-900 to-gray-800 rounded-xl p-6">
+    <h1 class="cinematic-font text-4xl text-center text-red-600 mb-6 tracking-wide">{{ controller }}</h1>
+    {% if submitted %}
+      <h3 class="text-green-400 text-center text-2xl font-semibold">Your Movie was Submitted Successfully!!!</h3>
+    {% else %}
+      <form action="" method="POST" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        <div class="space-y-4">
+          {% if form.non_field_errors %}
+            <div class="text-red-500 text-sm mb-2">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <div class="mb-4">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {% if form.name.errors %}
+              <div class="text-red-500 text-xs">{{ form.name.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="mb-4">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {% if form.description.errors %}
+              <div class="text-red-500 text-xs">{{ form.description.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="mb-4">
+            {{ form.genres.label_tag }}
+            {{ form.genres }}
+            {% if form.genres.errors %}
+              <div class="text-red-500 text-xs">{{ form.genres.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="mb-4">
+            {{ form.image_upload.label_tag }}
+            {{ form.image_upload }}
+            {% if form.image_upload.errors %}
+              <div class="text-red-500 text-xs">{{ form.image_upload.errors }}</div>
+            {% endif %}
+            {% if form.instance and form.instance.pk and form.instance.image_upload %}
+              <div class="mt-2">
+                <span class="text-gray-400 text-xs">Current Image:</span><br>
+                <img src="{{ form.instance.image_upload.url }}" alt="Current Image" class="rounded-lg shadow w-32 h-32 object-cover mt-1 border border-gray-700">
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="flex justify-center mt-6">
+          <input type="submit" value="{{ controller }}" class="btn btn-success text-lg px-8 py-3 rounded-full shadow-md hover:bg-white hover:text-red-600 transition font-bold uppercase tracking-wider">
+        </div>
+      </form>
+    {% endif %}
+    <div class="text-gray-400 text-xs mt-8">
+      <ul class="list-disc pl-6">
+        <li>Upload a movie image (required).</li>
+        <li>Genres and description are optional.</li>
+        <li>Uploaded files will appear in <code>media/movies/</code> directory.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

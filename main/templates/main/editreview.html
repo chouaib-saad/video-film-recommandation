@@ -1,0 +1,58 @@
+{% extends 'main/base.html'  %}
+
+
+
+{% block content %}
+
+<style>
+  textarea.form-control.bg-gray-800 {
+    background-color: #1f2937 !important;
+    color: #fff !important;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    resize: vertical;
+  }
+</style>
+
+<div class="max-w-xl mx-auto mt-12 mb-16 p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-black via-gray-900 to-gray-800 border border-gray-800">
+  <div class="bg-gradient-to-r from-black via-gray-900 to-gray-800 rounded-xl p-6">
+    <h1 class="cinematic-font text-4xl text-center text-red-600 mb-6 tracking-wide">Edit Review</h1>
+    <form action="" method="POST" class="space-y-6">
+      {% csrf_token %}
+      <div class="space-y-4">
+        {% for field in form %}
+          <div class="mb-4">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-red-500 text-xs">{{ field.errors }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        {% if error %}
+          <div class="text-center">
+            <strong class="text-red-500">{{ error }}</strong>
+          </div>
+        {% endif %}
+      </div>
+      <div class="flex justify-center mt-6">
+        <input type="submit" value="Save Changes" class="btn btn-success text-lg px-8 py-3 rounded-full shadow-md hover:bg-white hover:text-red-600 transition font-bold uppercase tracking-wider">
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- <div class="container">
+    <div class="card">
+        <div class="card-content">
+            <h3 class="text-center">Add Movie</h3>
+            <form action="" method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="submit" value="Add Movies">
+            </form>
+        </div>
+    </div>
+</div> -->
+
+{% endblock %}

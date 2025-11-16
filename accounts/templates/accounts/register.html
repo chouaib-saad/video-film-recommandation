@@ -1,0 +1,61 @@
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver{% extends 'main/base.html'  %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 py-16">
+  <div class="max-w-lg w-full p-8 rounded-2xl shadow-2xl bg-gradient-to-r from-black via-gray-900 to-gray-800 border border-gray-800">
+    <h1 class="cinematic-font text-3xl md:text-4xl text-center text-red-600 mb-8 tracking-wide">Register An Account</h1>
+    {% if submitted %}
+      <h3 class="text-green-400 text-center text-2xl font-semibold mb-8">Thanks!! Your Registration was Successfully!!!</h3>
+    {% else %}
+      <form action="" method="POST" class="space-y-6">
+        {% csrf_token %}
+        <div class="space-y-4">
+          {{ form|crispy }}
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              // Find all password fields rendered by crispy
+              const passwordFields = document.querySelectorAll('input[type="password"]');
+              passwordFields.forEach(function(field, idx) {
+                // Avoid adding icon multiple times
+                if (field.parentElement.classList.contains('password-toggle-wrapper')) return;
+                // Create wrapper div
+                const wrapper = document.createElement('div');
+                wrapper.className = 'relative password-toggle-wrapper';
+                field.parentNode.insertBefore(wrapper, field);
+                wrapper.appendChild(field);
+                // Add right padding to input
+                field.classList.add('pr-12');
+                // Create icon span
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'absolute inset-y-0 right-0 flex items-center pr-4 cursor-pointer';
+                iconSpan.style.zIndex = 10;
+                iconSpan.innerHTML = `<i class="fas fa-eye text-gray-400 hover:text-red-600 transition"></i>`;
+                wrapper.appendChild(iconSpan);
+                // Toggle logic
+                iconSpan.addEventListener('click', function() {
+                  if (field.type === 'password') {
+                    field.type = 'text';
+                    iconSpan.firstChild.classList.remove('fa-eye');
+                    iconSpan.firstChild.classList.add('fa-eye-slash');
+                  } else {
+                    field.type = 'password';
+                    iconSpan.firstChild.classList.remove('fa-eye-slash');
+                    iconSpan.firstChild.classList.add('fa-eye');
+                  }
+                });
+              });
+            });
+          </script>
+        </div>
+        <button type="submit" class="btn btn-success w-full text-lg px-8 py-3 rounded-full shadow-md hover:bg-white hover:text-red-600 transition font-bold uppercase tracking-wider">Register</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

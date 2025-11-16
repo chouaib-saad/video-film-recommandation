@@ -1,0 +1,291 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #141414;
+    color: #f5f5f1;
+  }
+  .movie-card {
+    background: rgba(35,41,70,0.75);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(35,41,70,0.18), 0 1.5px 8px #e5091455;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.3s;
+    backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(229,9,20,0.13);
+  }
+  .movie-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 40px #23294633, 0 2px 12px #e5091499;
+    background: rgba(35,41,70,0.92);
+  }
+  .movie-card-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    background: #eebbc3;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+  }
+  .movie-card-content {
+    padding: 22px 16px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .movie-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .movie-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .movie-rating {
+    background: #e50914;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 0.97rem;
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    box-shadow: 0 1px 6px #e5091422;
+  }
+  .movie-rating::before {
+    content: '\2605';
+    color: #fff;
+    margin-right: 4px;
+    font-size: 1em;
+  }
+  .movie-description {
+    color: #b8c1ec;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    margin-top: 6px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .movie-genre-badge {
+    background: #fff;
+    color: #e50914;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    display: inline-block;
+    margin-bottom: 12px;
+    margin-right: auto;
+    box-shadow: 0 2px 6px #e5091422;
+  }
+  .movie-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .details-btn {
+    background: linear-gradient(90deg, #e50914 60%, #b81d24 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 22px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+    text-decoration: none;
+    box-shadow: 0 2px 8px #e5091444;
+  }
+  .details-btn:hover {
+    background: linear-gradient(90deg, #b81d24 0%, #e50914 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px #e5091499;
+  }
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.18s;
+  }
+  .fav-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: #b8c1ec;
+    transition: fill 0.18s;
+    filter: drop-shadow(0 1px 3px #e5091422);
+  }
+  .fav-btn.liked svg {
+    fill: #e50914;
+  }
+  .fav-btn:active {
+    transform: scale(1.13);
+  }
+  /* Responsive grid tweaks */
+  @media (max-width: 768px) {
+    .movie-card-img { height: 220px; }
+  }
+  @media (max-width: 480px) {
+    .movie-card-img { height: 160px; }
+    .movie-card-content { padding: 10px 6px 10px 6px; }
+    .movie-genre-badge { font-size: 0.85rem; padding: 4px 9px; }
+  }
+  select, select:focus, select:active, select option {
+    background: #232946 !important;
+    color: #f5f5f1;
+    border: 1.5px solid #393053;
+    outline: none;
+    box-shadow: none;
+    transition: background 0.2s;
+  }
+  select:disabled {
+    background: #393053 !important;
+    color: #aaa;
+  }
+</style>
+
+<!-- Search/Filter Bar & Movies Grid -->
+<div id="movies-section" class="max-w-7xl mx-auto mb-16 p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-black via-gray-900 to-gray-800 border border-gray-800">
+  <form method="GET" action="{% url 'main:home' %}" class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
+    <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+      <input type="text" name="title" class="form-control bg-gray-800  rounded-lg px-4 py-2 focus:ring-2 focus:ring-red-600" placeholder="Search Movies" value="{{ request.GET.title }}">
+      <select name="genre" class="form-control bg-gray-800 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-red-600">
+        <option value="">All Genres</option>
+        {% for genre in genres %}
+          <option value="{{ genre.id }}" {% if selected_genre == genre.id %}selected{% endif %}>{{ genre.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success px-6 py-2 rounded-full shadow-md hover:bg-white hover:text-red-600 transition font-bold uppercase tracking-wider">Filter</button>
+  </form>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    {% for movie in movies %}
+      <div class="movie-card group">
+        {% if movie.image_upload %}
+          <img src="{{ movie.image_upload.url }}" alt="{{ movie.name }}" class="movie-card-img">
+        {% else %}
+          <div class="movie-card-img flex items-center justify-center text-gray-400 bg-gray-200">No Image</div>
+        {% endif %}
+        <div class="movie-card-content">
+          <div class="movie-card-header">
+            <span class="movie-title">{{ movie.name }}</span>
+            <span class="movie-rating">{{ movie.avg_rating|floatformat:1 }}</span>
+          </div>
+          <div class="movie-genre-badge">
+            {% for genre in movie.genres.all %}{{ genre.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          </div>
+          <div class="movie-description">{{ movie.description }}</div>
+          <div class="movie-card-actions">
+            <a href="{% url 'main:detail' movie.id %}" class="details-btn">Show Details</a>
+            <button class="fav-btn{% if movie.id in favourite_ids %} liked{% endif %}" data-movie-id="{{ movie.id }}" aria-label="Add to favourites">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+      {% if movies.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ movies.previous_page_number }}{% if selected_genre %}&genre={{ selected_genre }}{% endif %}{% if request.GET.title %}&title={{ request.GET.title }}{% endif %}" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">&laquo;</span>
+        </li>
+      {% endif %}
+
+      {% for num in movies.paginator.page_range %}
+        {% if movies.number == num %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}{% if selected_genre %}&genre={{ selected_genre }}{% endif %}{% if request.GET.title %}&title={{ request.GET.title }}{% endif %}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if movies.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ movies.next_page_number }}{% if selected_genre %}&genre={{ selected_genre }}{% endif %}{% if request.GET.title %}&title={{ request.GET.title }}{% endif %}" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">&raquo;</span>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+
+<footer class="w-full bg-gradient-to-t from-black via-gray-900 to-transparent py-6 mt-12 border-t border-gray-800">
+  <div class="container mx-auto flex flex-col md:flex-row justify-between items-center px-4">
+    <span class="text-sm text-gray-400">&copy; {% now "Y" %} All rights reserved.</span>
+    <span class="text-sm text-gray-400 mt-2 md:mt-0">
+      Developed by <span class="font-semibold text-white">Saad Chouaib</span> - <span class="font-semibold text-white">Dhahri Bilel</span> - <span class="font-semibold text-white">Askri Khalil</span>
+    </span>
+  </div>
+</footer>
+
+<script>
+const favBtns = document.querySelectorAll('.fav-btn');
+let favourites = JSON.parse(localStorage.getItem('favourites') || '[]');
+
+function updateLikeBtns() {
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    const movieId = btn.getAttribute('data-movie-id');
+    if (favourites.some(f => f.id === movieId)) {
+      btn.classList.add('liked');
+    } else {
+      btn.classList.remove('liked');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  updateLikeBtns();
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const movieId = btn.getAttribute('data-movie-id');
+      const card = btn.closest('.movie-card');
+      if (!favourites.some(f => f.id === movieId)) {
+        // Save the full HTML of the card for display on favourites page
+        favourites.push({ id: movieId, html: card.outerHTML });
+      } else {
+        favourites = favourites.filter(f => f.id !== movieId);
+      }
+      localStorage.setItem('favourites', JSON.stringify(favourites));
+      updateLikeBtns();
+    });
+  });
+});
+</script>
+
+{% endblock %}

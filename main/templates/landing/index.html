@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMATIC - Ultimate Movie Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="contact-form.css">
+    <link rel="stylesheet" href="theme-light.css" id="theme-light-css" disabled>
+    <style>
+        :root {
+            --primary: #e50914;
+            --secondary: #b81d24;
+            --dark: #141414;
+            --light: #f5f5f1;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.bg-white {
+            background-color: #fff !important;
+            color: #222 !important;
+        }
+        body.bg-black {
+            background-color: #141414 !important;
+            color: #f5f5f1 !important;
+        }
+        
+        .cinematic-font {
+            font-family: 'Bebas Neue', cursive;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .movie-card {
+            transition: all 0.3s ease;
+            transform-origin: center bottom;
+        }
+        
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .genre-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .genre-filter:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #e50914, #b81d24);
+        }
+        
+        .rating-badge {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .parallax-overlay {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #333;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        /* Button styles from your code */
+        .btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 13rem;
+          overflow: hidden;
+          height: 3rem;
+          background-size: 300% 300%;
+          cursor: pointer;
+          backdrop-filter: blur(1rem);
+          border-radius: 5rem;
+          transition: 0.5s;
+          animation: gradient_301 5s ease infinite;
+          border: double 4px transparent;
+          background-image: linear-gradient(#212121, #212121),
+            linear-gradient(
+              137.48deg,
+              #ffdb3b 10%,
+              #fe53bb 45%,
+              #8f51ea 67%,
+              #0044ff 87%
+            );
+          background-origin: border-box;
+          background-clip: content-box, border-box;
+        }
+
+        #container-stars {
+          position: absolute;
+          z-index: -1;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          transition: 0.5s;
+          backdrop-filter: blur(1rem);
+          border-radius: 5rem;
+        }
+
+        .btn strong {
+          z-index: 2;
+          font-family: "Avalors Personal Use";
+          font-size: 12px;
+          letter-spacing: 5px;
+          color: #ffffff;
+          text-shadow: 0 0 4px white;
+        }
+
+        #glow {
+          position: absolute;
+          display: flex;
+          width: 12rem;
+        }
+
+        .circle {
+          width: 100%;
+          height: 30px;
+          filter: blur(2rem);
+          animation: pulse_3011 4s infinite;
+          z-index: -1;
+        }
+
+        .circle:nth-of-type(1) {
+          background: rgba(254, 83, 186, 0.636);
+        }
+
+        .circle:nth-of-type(2) {
+          background: rgba(142, 81, 234, 0.704);
+        }
+
+        .btn:hover #container-stars {
+          z-index: 1;
+          background-color: #212121;
+        }
+
+        .btn:hover {
+          transform: scale(1.1);
+        }
+
+        .btn:active {
+          border: double 4px #fe53bb;
+          background-origin: border-box;
+          background-clip: content-box, border-box;
+          animation: none;
+        }
+
+        .btn:active .circle {
+          background: #fe53bb;
+        }
+
+        #stars {
+          position: relative;
+          background: transparent;
+          width: 200rem;
+          height: 200rem;
+        }
+
+        #stars::after {
+          content: "";
+          position: absolute;
+          top: -10rem;
+          left: -100rem;
+          width: 100%;
+          height: 100%;
+          animation: animStarRotate 90s linear infinite;
+        }
+
+        #stars::after {
+          background-image: radial-gradient(#ffffff 1px, transparent 1%);
+          background-size: 50px 50px;
+        }
+
+        #stars::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -50%;
+          width: 170%;
+          height: 500%;
+          animation: animStar 60s linear infinite;
+        }
+
+        #stars::before {
+          background-image: radial-gradient(#ffffff 1px, transparent 1%);
+          background-size: 50px 50px;
+          opacity: 0.5;
+        }
+
+        @keyframes animStar {
+          from {
+            transform: translateY(0);
+          }
+
+          to {
+            transform: translateY(-135rem);
+          }
+        }
+
+        @keyframes animStarRotate {
+          from {
+            transform: rotate(360deg);
+          }
+
+          to {
+            transform: rotate(0);
+          }
+        }
+
+        @keyframes gradient_301 {
+          0% {
+            background-position: 0% 50%;
+          }
+
+          50% {
+            background-position: 100% 50%;
+          }
+
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+
+        @keyframes pulse_3011 {
+          0% {
+            transform: scale(0.75);
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+          }
+
+          70% {
+            transform: scale(1);
+            box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+          }
+
+          100% {
+            transform: scale(0.75);
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+          }
+        }
+        
+        /* Swiper section styles from your code */
+        .swiper {
+          width: 250px;
+          height: 450px;
+          padding: 50px 0;
+        }
+
+        .swiper-slide {
+          position: relative;
+          box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+          border-radius: 10px;
+          user-select: none;
+        }
+
+        .swiper-slide img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .img-position {
+          object-position: 50% 0%;
+        }
+
+        .overlay {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(to top, #0f2027, transparent, transparent);
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+
+        .overlay span {
+          position: absolute;
+          top: 0;
+          right: 0;
+          color: #fff;
+          padding: 7px 18px;
+          margin: 10px;
+          border-radius: 20px;
+          letter-spacing: 2px;
+          font-size: 0.8rem;
+          font-weight: 700;
+          font-family: inherit;
+          background: rgba(255, 255, 255, 0.095);
+          box-shadow: inset 2px -2px 20px rgba(214, 214, 214, 0.2),
+            inset -3px 3px 3px rgba(255, 255, 255, 0.4);
+          backdrop-filter: blur(74px);
+        }
+
+        .overlay h2 {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          color: #fff;
+          font-weight: 400;
+          font-size: 1.1rem;
+          line-height: 1.4;
+          margin: 0 0 20px 20px;
+        }
+
+     
+        @keyframes animate {
+          0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+            border-radius: 0;
+          }
+
+          100% {
+            transform: translateY(-1000px) rotate(720deg);
+            opacity: 0;
+            border-radius: 50%;
+          }
+        }
+    </style>
+</head>
+<body class="bg-black text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gradient-to-b from-black to-transparent px-4 py-3 flex justify-between items-center">
+  <div class="flex items-center">
+    <!-- Logo and menu items here -->
+  </div>
+  <div class="flex items-center gap-4">
+    <!-- Existing menu items here -->
+    <button aria-label="Toggle theme" onclick="toggleTheme()" class="theme-toggle-btn focus:outline-none p-2 rounded transition-colors duration-300" style="background: none;">
+      <span id="theme-icon">
+        <!-- SVG for moon (dark) and sun (light) will be swapped by JS -->
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: inline;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" /></svg>
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.7.7M4.34 19.66l-.7.7M21 12h-1M4 12H3m16.66 7.66l-.7-.7M4.34 4.34l-.7-.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="flex items-center">
+    <span class="cinematic-font text-3xl text-red-600">CINEMATIC</span>
+  </div>
+  <div class="flex space-x-8">
+    <a href="/" class="hover:text-red-500 transition">Home</a>
+    <a href="#reviews" class="hover:text-red-500 transition">Reviews</a>
+    <a href="#about" class="hover:text-red-500 transition">About Us</a>
+    <a href="#contact" class="hover:text-red-500 transition">Contact</a>
+
+  </div>
+</nav>
+
+    <!-- Hero Section with Spline 3D Animation -->
+    <section class="hero-section relative flex flex-col justify-center items-center">
+        <div class="hero-bg w-full h-full absolute top-0 left-0 z-0">
+            <iframe style="transform:scale(1.2);width:100%;height:100%;border:none;" src="https://my.spline.design/underwatertransition-57cIjuHSbSAISKV1Pwcat0DW/" frameborder="0" allowfullscreen></iframe>
+            <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 pointer-events-none" style="pointer-events: none;"></div>
+        </div>
+        <div class="z-50 relative flex flex-col items-center justify-end h-full w-full pb-32">
+            <button type="button" onclick="goToMoviesHome()" class="btn text-3xl md:text-4xl px-20 py-6 shadow-2xl whitespace-nowrap" style="min-width:340px;">
+    <strong class="whitespace-nowrap text-3xl md:text-4xl" style="font-size: 1.5rem;">Start Exploring</strong>
+    <div id="container-stars"><div id="stars"></div></div>
+    <div id="glow"><div class="circle"></div><div class="circle"></div></div>
+</button>
+        </div>
+        <div class="absolute left-1/2 bottom-10 transform -translate-x-1/2 z-20 flex flex-col items-center">
+            <div class="mouse-scroll flex flex-col items-center animate-mouse-bounce">
+  <div class="mouse-body w-5 h-9 rounded-full border-2 border-white flex flex-col items-center justify-start mb-1 bg-opacity-10 bg-white relative">
+    <div class="mouse-wheel w-0.5 h-2 bg-white rounded-full absolute left-1/2 top-2 -translate-x-1/2 animate-mouse-wheel"></div>
+  </div>
+</div>
+<style>
+@keyframes mouse-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-mouse-bounce { animation: mouse-bounce 1.5s infinite; }
+@keyframes mouse-wheel {
+  0% { opacity: 1; transform: translateY(0) translateX(-50%); }
+  70% { opacity: 1; transform: translateY(7px) translateX(-50%); }
+  100% { opacity: 0; transform: translateY(12px) translateX(-50%); }
+}
+.animate-mouse-wheel { animation: mouse-wheel 1.6s infinite; }
+/* From Uiverse.io by omriluz */
+.form-container {
+  width: 400px;
+  background: linear-gradient(#212121, #212121) padding-box,
+              linear-gradient(145deg, transparent 35%,#e81cff, #40c9ff) border-box;
+  border: 2px solid transparent;
+  padding: 32px 24px;
+  font-size: 14px;
+  font-family: inherit;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background-size: 200% 100%;
+  animation: gradient 5s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.form-container button:active {
+  scale: 0.95;
+}
+
+.form-container .form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-container .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #717171;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.form-container .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  background-color: transparent;
+  border: 1px solid #414141;
+}
+
+.form-container .form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  resize: none;
+  color: #fff;
+  height: 96px;
+  border: 1px solid #414141;
+  background-color: transparent;
+  font-family: inherit;
+}
+
+.form-container .form-group input::placeholder {
+  opacity: 0.5;
+}
+
+.form-container .form-group input:focus {
+  outline: none;
+  border-color: #e81cff;
+}
+
+.form-container .form-group textarea:focus {
+  outline: none;
+  border-color: #e81cff;
+}
+
+.form-container .form-submit-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: flex-start;
+  font-family: inherit;
+  color: #717171;
+  font-weight: 600;
+  width: 40%;
+  background: #313131;
+  border: 1px solid #414141;
+  padding: 12px 16px;
+  font-size: inherit;
+  gap: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.form-container .form-submit-btn:hover {
+  background-color: #fff;
+  border-color: #fff;
+}
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+section.movie-night-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #262626;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.movie-night-section .content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(30px);
+  border-radius: 20px;
+  width: min(900px, 100%);
+  box-shadow: 0 0.5px 0 1px rgba(255, 255, 255, 0.23) inset,
+    0 1px 0 0 rgba(255, 255, 255, 0.66) inset, 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.movie-night-section .info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 450px;
+  padding: 0 35px;
+  text-align: justify;
+}
+
+.movie-night-section .info p {
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.movie-night-section .movie-night {
+  background: linear-gradient(225deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.movie-night-section .btn {
+  display: block;
+  padding: 10px 40px;
+  margin: 10px auto;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  outline: none;
+  text-decoration: none;
+  color: #784ba0;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.movie-night-section .btn:hover {
+  animation: gelatine 0.5s 1;
+}
+
+@keyframes gelatine {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(0.9, 1.1);
+  }
+  50% {
+    transform: scale(1.1, 0.9);
+  }
+  75% {
+    transform: scale(0.95, 1.05);
+  }
+}
+
+.movie-night-section .swiper {
+  width: 250px;
+  height: 450px;
+  padding: 50px 0;
+}
+
+.movie-night-section .swiper-slide {
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  user-select: none;
+}
+
+.movie-night-section .swiper-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-night-section .img-position {
+  object-position: 50% 0%;
+}
+
+.movie-night-section .overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #0f2027, transparent, transparent);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.movie-night-section .overlay span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #fff;
+  padding: 7px 18px;
+  margin: 10px;
+  border-radius: 20px;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.095);
+  box-shadow: inset 2px -2px 20px rgba(214, 214, 214, 0.2),
+    inset -3px 3px 3px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(74px);
+}
+
+.movie-night-section .overlay h2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: #fff;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 0 0 20px 20px;
+}
+
+.movie-night-section .circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.movie-night-section .circles li {
+  position: absolute;
+  display: block;
+  list-style: none;
+  width: 20px;
+  height: 20px;
+  background-color: #ff3cac;
+  background-image: linear-gradient(
+    225deg,
+    #ff3cac 0%,
+    #784ba0 50%,
+    #2b86c5 100%
+  );
+  animation: animate 25s linear infinite;
+  bottom: -150px;
+}
+
+.movie-night-section .circles li:nth-child(1) {
+  left: 25%;
+  width: 80px;
+  height: 80px;
+  animation-delay: 0s;
+}
+.movie-night-section .circles li:nth-child(2) {
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 2s;
+  animation-duration: 12s;
+}
+.movie-night-section .circles li:nth-child(3) {
+  left: 70%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 4s;
+}
+.movie-night-section .circles li:nth-child(4) {
+  left: 40%;
+  width: 60px;
+  height: 60px;
+  animation-delay: 0s;
+  animation-duration: 18s;
+}
+.movie-night-section .circles li:nth-child(5) {
+  left: 65%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 0s;
+}
+.movie-night-section .circles li:nth-child(6) {
+  left: 75%;
+  width: 110px;
+  height: 110px;
+  animation-delay: 3s;
+}
+.movie-night-section .circles li:nth-child(7) {
+  left: 35%;
+  width: 150px;
+  height: 150px;
+  animation-delay: 7s;
+}
+.movie-night-section .circles li:nth-child(8) {
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  animation-delay: 15s;
+  animation-duration: 45s;
+}
+.movie-night-section .circles li:nth-child(9) {
+  left: 20%;
+  width: 15px;
+  height: 15px;
+  animation-delay: 2s;
+  animation-duration: 35s;
+}
+.movie-night-section .circles li:nth-child(10) {
+  left: 85%;
+  width: 150px;
+  height: 150px;
+  animation-delay: 0s;
+  animation-duration: 11s;
+}
+
+@keyframes animate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    border-radius: 0;
+  }
+  100% {
+    transform: translateY(-1000px) rotate(720deg);
+    opacity: 0;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 900px) {
+  .movie-night-section .content {
+    flex-direction: column-reverse;
+    width: 98vw;
+  }
+
+
+</style>
+        </div>
+    </section>
+
+    <!-- Genre Filter -->
+    <section class="py-16 px-4">
+      <div class="container mx-auto">
+        <h2 class="cinematic-font text-3xl mb-6 text-center md:text-left">Browse by Genre</h2>
+        <div class="flex flex-col md:flex-row md:items-start gap-8 w-full">
+          <!-- Search Input on Left -->
+          <div class="w-full md:w-1/3 flex justify-center md:justify-start">
+            <div class="input__container w-full" style="max-width:300px;">
+              <div class="shadow__input"></div>
+              <button class="input__button__shadow">
+                <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px">
+                  <path d="M4 9a5 5 0 1110 0A5 5 0 014 9zm5-7a7 7 0 104.2 12.6.999.999 0 00.093.107l3 3a1 1 0 001.414-1.414l-3-3a.999.999 0 00-.107-.093A7 7 0 009 2z" fill-rule="evenodd" fill="#17202A"></path>
+                </svg>
+              </button>
+              <input type="text" name="text" class="input__search" placeholder="Browse by genre">
+            </div>
+          </div>
+          <!-- Genre Buttons on Right -->
+          <div class="w-full md:w-2/3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <button class="genre-btn">All</button>
+            <button class="genre-btn">Action</button>
+            <button class="genre-btn">Adventure</button>
+            <button class="genre-btn">Comedy</button>
+            <button class="genre-btn">Drama</button>
+            <button class="genre-btn">Horror</button>
+            <button class="genre-btn">Sci-Fi</button>
+            <button class="genre-btn">Thriller</button>
+            <button class="genre-btn">Romance</button>
+            <button class="genre-btn">Fantasy</button>
+          </div>
+        </div>
+      </div>
+      <style>
+      /* Uiverse.io by EddyBel - Search Input */
+      .input__container {
+        position: relative;
+        background: rgba(255, 255, 255, 0.664);
+        padding: 10px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        border-radius: 22px;
+        max-width: 300px;
+        transition: transform 400ms;
+        transform-style: preserve-3d;
+        transform: rotateX(15deg) rotateY(-20deg);
+        perspective: 500px;
+      }
+      .shadow__input {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        bottom: 0;
+        z-index: -1;
+        filter: blur(30px);
+        border-radius: 20px;
+        background-color: #999cff;
+        background-image: radial-gradient(at 85% 51%, hsla(60,60%,61%,1) 0px, transparent 50%),
+          radial-gradient(at 74% 68%, hsla(235,69%,77%,1) 0px, transparent 50%),
+          radial-gradient(at 64% 79%, hsla(284,72%,73%,1) 0px, transparent 50%),
+          radial-gradient(at 75% 16%, hsla(283,60%,72%,1) 0px, transparent 50%),
+          radial-gradient(at 90% 65%, hsla(153,70%,64%,1) 0px, transparent 50%),
+          radial-gradient(at 91% 83%, hsla(283,74%,69%,1) 0px, transparent 50%),
+          radial-gradient(at 72% 91%, hsla(213,75%,75%,1) 0px, transparent 50%);
+      }
+      .input__button__shadow {
+        cursor: pointer;
+        border: none;
+        background: none;
+        transition: transform 400ms, background 400ms;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        padding: 5px;
+      }
+      .input__button__shadow:hover {
+        background: rgba(255, 255, 255, 0.411);
+      }
+      .input__search {
+        width: 100%;
+        border-radius: 20px;
+        outline: none;
+        border: none;
+        padding: 8px;
+        position: relative;
+      }
+
+      /* Uiverse.io by mrhyddenn - Genre Buttons */
+      .genre-btn {
+        position: relative;
+        padding: 10px 20px;
+        border-radius: 7px;
+        border: 1px solid rgb(61, 106, 255);
+        font-size: 14px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 2px;
+        background: transparent;
+        color: #fff;
+        overflow: hidden;
+        box-shadow: 0 0 0 0 transparent;
+        transition: all 0.2s ease-in;
+      }
+      .genre-btn:hover {
+        background: rgb(61, 106, 255);
+        box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+        transition: all 0.2s ease-out;
+      }
+      .genre-btn:hover::before {
+        animation: sh02 0.5s 0s linear;
+      }
+      .genre-btn::before {
+        content: '';
+        display: block;
+        width: 0px;
+        height: 86%;
+        position: absolute;
+        top: 7%;
+        left: 0%;
+        opacity: 0;
+        background: #fff;
+        box-shadow: 0 0 50px 30px #fff;
+        transform: skewX(-20deg);
+      }
+      @keyframes sh02 {
+        from {
+          opacity: 0;
+          left: 0%;
+        }
+        50% {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+          left: 100%;
+        }
+      }
+      .genre-btn:active {
+        box-shadow: 0 0 0 0 transparent;
+        transition: box-shadow 0.2s ease-in;
+      }
+      </style>
+    </section>
+
+    <!-- Trending Now Carousel -->
+    <section class="py-12 px-4 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="cinematic-font text-3xl">Trending Now</h2>
+                <div class="flex space-x-2">
+                    <button class="carousel-prev px-3 py-1 bg-gray-800 rounded hover:bg-red-600 transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-next px-3 py-1 bg-gray-800 rounded hover:bg-red-600 transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="trending-carousel relative">
+                <div class="flex overflow-x-auto space-x-6 pb-6 scrollbar-hide">
+                    <!-- Movie Cards -->
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://theconsultingdetectivesblog.com/wp-content/uploads/2014/06/the-dark-knight-original.jpg" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">The Dark Knight</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.8</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.8★
+                        </div>
+                    </div>
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://media.s-bol.com/31lG36EzVv0n/550x778.jpg" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">Inception</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.7</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.7★
+                        </div>
+                    </div>
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://rouen-bouge.fr/wp-content/uploads/2024/09/Interstellar-1600x900.jpg" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">Interstellar</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.9</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.9★
+                        </div>
+                    </div>
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://m.media-amazon.com/images/I/91-UCbbhoiL._AC_SL1500_.jpg" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">Avengers: Endgame</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.6</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.6★
+                        </div>
+                    </div>
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://musicart.xboxlive.com/7/52be5100-0000-0000-0000-000000000002/504/image.jpg?q=90&m=6&h=270&w=270&b=%23FFFFFFFF&f=jpg&o=f&aim=true" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">The Conjuring</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.3</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.3★
+                        </div>
+                    </div>
+                    <div class="movie-card flex-shrink-0 w-48 md:w-56 relative group">
+                        <img src="https://resizing.flixster.com/5opT-tFUEhOeMzsbrI8oZIm3EW8=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p28828_p_v8_ao.jpg" alt="Movie Poster" class="w-full h-64 md:h-72 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition rounded-lg flex flex-col justify-end p-4">
+                            <h3 class="text-white font-bold">The Lord of the Rings</h3>
+                            <div class="flex items-center mt-1">
+                                <span class="text-yellow-400 mr-1">★</span>
+                                <span class="text-white text-sm">4.9</span>
+                            </div>
+                        </div>
+                        <div class="rating-badge absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-bold">
+                            4.9★
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Movie Night Section -->
+    <section id="movie-night-section" class="movie-night-section">
+      <div class="content">
+        <div class="info">
+          <p>
+            Join us for a fantastic
+            <span class="movie-night">movie night</span> filled with popcorn,
+            laughter, and great company! Whether you're a fan of thrilling
+            action, heartwarming dramas, or side-splitting comedies, we've got a
+            film lineup to cater to all tastes. Save the date and bring your
+            favorite snacks to make it a memorable evening.
+          </p>
+          <button class="btn">Join</button>
+        </div>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/b6f5eb64-887c-43b1-aaba-d52a4c59a379"
+                alt="" />
+              <div class="overlay">
+                <span>8.5</span>
+                <h2>The Queen's Gambit</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                class="img-position"
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/e906353b-fde0-4518-9a03-16545c1161bd"
+                alt="" />
+              <div class="overlay">
+                <span>9.5</span>
+                <h2>Breaking Bad</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/fc21e481-e28a-41a8-9db3-3b62c1ddc17e"
+                alt="" />
+              <div class="overlay">
+                <span>8.1</span>
+                <h2>Wednesday</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/6b6ad966-79e1-4d3c-8f92-566d0fee8082"
+                alt="" />
+              <div class="overlay">
+                <span>8.7</span>
+                <h2>Stranger Things</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/2ad44f5d-2215-4416-9c9b-2bae3be51a67"
+                alt="" />
+              <div class="overlay">
+                <span>8.6</span>
+                <h2>Anne with an E</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/aa8fe914-741f-4bf4-ad4a-24f19d1f4178"
+                alt="" />
+              <div class="overlay">
+                <span>8.9</span>
+                <h2>Friends</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                class="img-position"
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/d5f10b4f-7d34-45bd-bb5f-5f1530c2ac1c"
+                alt="" />
+              <div class="overlay">
+                <span>8.6</span>
+                <h2>The Crown</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/7cbac263-7c55-4428-908e-31018dc1bce3"
+                alt="" />
+              <div class="overlay">
+                <span>8.7</span>
+                <h2>House M.D.</h2>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img
+                src="https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/2929f534-3bc3-4cbd-b84c-80df863d5a38"
+                alt="" />
+              <div class="overlay">
+                <span>9.2</span>
+                <h2>Game of Thrones</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+     
+    </section>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <!-- Movie Night Section CSS -->
+    <link rel="stylesheet" href="movie-night.css" />
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <!-- Movie Night Section JS -->
+    <script src="movie-night.js"></script>
+
+    </section>
+
+    <!-- Recent Reviews -->
+    <section class="py-12 px-4 bg-gray-900" id="reviews">
+        <div class="container mx-auto">
+            <h2 class="cinematic-font text-3xl mb-8">Recent Reviews</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review Cards -->
+                <div class="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-600 mr-3"></div>
+                        <div>
+                            <h4 class="font-bold">MovieBuff42</h4>
+                            <div class="flex">
+                                <span class="text-yellow-400">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Dune: Part Two</h3>
+                    <p class="text-gray-300">Absolutely breathtaking visuals and storytelling. Denis Villeneuve has outdone himself with this masterpiece of sci-fi cinema.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 mr-3"></div>
+                        <div>
+                            <h4 class="font-bold">CinemaLover</h4>
+                            <div class="flex">
+                                <span class="text-yellow-400">★★★★☆</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Oppenheimer</h3>
+                    <p class="text-gray-300">Cillian Murphy delivers a career-defining performance in Nolan's intense historical drama. The IMAX scenes are worth the price alone.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg hover:bg-gray-700 transition">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-600 mr-3"></div>
+                        <div>
+                            <h4 class="font-bold">FilmCritic101</h4>
+                            <div class="flex">
+                                <span class="text-yellow-400">★★★★★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">The Batman</h3>
+                    <p class="text-gray-300">Robert Pattinson brings a brooding intensity to the Dark Knight. The noir-inspired cinematography creates a Gotham like we've never seen before.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="py-16 px-4 bg-black" id="about">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="cinematic-font text-4xl text-center mb-12">About The Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition duration-500">
+                    <div class="h-64 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-user-astronaut text-8xl text-white opacity-80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Dhahri Bilel</h3>
+                        <p class="text-gray-400 mb-4">Frontend Wizard</p>
+                        <p class="text-gray-300">Passionate about creating immersive user experiences with cutting-edge web technologies.</p>
+                        <div class="flex mt-4 space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition duration-500">
+                    <div class="h-64 bg-gradient-to-r from-blue-500 to-teal-400 flex items-center justify-center">
+                      <i class="fas fa-user-astronaut text-8xl text-white opacity-80"></i>                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Saad Shoaib</h3>
+                        <p class="text-gray-400 mb-4">Backend Sorcerer</p>
+                        <p class="text-gray-300">Architect of robust server solutions and API magician who makes the impossible possible.</p>
+                        <div class="flex mt-4 space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition duration-500">
+                    <div class="h-64 bg-gradient-to-r from-red-500 to-yellow-500 flex items-center justify-center">
+                      <i class="fas fa-user-astronaut text-8xl text-white opacity-80"></i>                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Askri Khalil</h3>
+                        <p class="text-gray-400 mb-4">Full-Stack Alchemist</p>
+                        <p class="text-gray-300">Bridges frontend and backend with seamless integration and innovative problem-solving.</p>
+                        <div class="flex mt-4 space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    We are three passionate Software Engineering students at ISSAT Sousse, dedicated to creating innovative digital experiences that push boundaries and delight users.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get in Touch Contact Form Section -->
+    <section class="py-16 flex flex-col items-center justify-center" id="contact">
+      <h2 class="cinematic-font text-4xl mb-2">Get in touch</h2>
+      <p class="text-lg text-gray-300 mb-8 text-center" style="max-width: 420px;">Feel free to reach out and contact us, we're all ears</p>
+      <div class="form-container">
+        <form class="form">
+          <div class="form-group">
+            <label for="email">Company Email</label>
+            <input required name="email" id="email" type="text">
+          </div>
+          <div class="form-group">
+            <label for="textarea">How Can We Help You?</label>
+            <textarea required cols="50" rows="10" id="textarea" name="textarea"></textarea>
+          </div>
+          <button type="submit" class="form-submit-btn">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 border-t border-gray-800">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="cinematic-font text-2xl text-red-600 mb-4">CINEMATIC</h3>
+                    <p class="text-gray-400">The ultimate destination for movie lovers. Discover, watch, and review the latest films and TV shows.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Movies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">TV Shows</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">My List</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">GDPR</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">Subscribe to our newsletter</p>
+                    <div class="flex mt-2">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 bg-gray-800 rounded-l focus:outline-none focus:ring-2 focus:ring-red-600 w-full">
+                        <button class="px-4 py-2 bg-red-600 rounded-r hover:bg-red-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p> 2023 CINEMATIC. All rights reserved. Created by Dhahri Bilel, Saad Shoaib, and Askri Khalil.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        var swiper = new Swiper(".swiper", {
+            effect: "cards",
+            grabCursor: true,
+            initialSlide: 2,
+            speed: 500,
+            loop: true,
+            rotate: true,
+            mousewheel: {
+            invert: false,
+          },
+        });
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero section animation
+        gsap.from(".hero-section h1", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power3.out"
+        });
+        
+        gsap.from(".hero-section p", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            delay: 0.3,
+            ease: "power3.out"
+        });
+        
+        gsap.from(".hero-section .btn", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            delay: 0.6,
+            ease: "power3.out"
+        });
+        
+        // Parallax effects
+        gsap.to(".hero-bg iframe", {
+            scrollTrigger: {
+                trigger: ".hero-section",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 100,
+            ease: "none"
+        });
+        
+        // Carousel navigation
+        document.querySelectorAll('.carousel-prev').forEach(button => {
+            button.addEventListener('click', () => {
+                const carousel = button.closest('.trending-carousel').querySelector('.flex');
+                carousel.scrollBy({ left: -300, behavior: 'smooth' });
+            });
+        });
+        
+        document.querySelectorAll('.carousel-next').forEach(button => {
+            button.addEventListener('click', () => {
+                const carousel = button.closest('.trending-carousel').querySelector('.flex');
+                carousel.scrollBy({ left: 300, behavior: 'smooth' });
+            });
+        });
+        
+        // Scroll animations for sections
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1
+            });
+        });
+    </script>
+  <script src="theme-toggle.js"></script>
+  <script>
+    // Swap icons on theme change
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('icon-moon').style.display = isDark ? 'inline' : 'none';
+      document.getElementById('icon-sun').style.display = isDark ? 'none' : 'inline';
+    }
+    document.addEventListener('DOMContentLoaded', updateThemeIcon);
+    document.querySelector('.theme-toggle-btn').addEventListener('click', function() {
+      setTimeout(updateThemeIcon, 10);
+    });
+  </script>
+<script>
+function goToMoviesHome() {
+    window.location.href = '{% url 'main:home' %}';
+}
+</script>
+<script>
+// Prevent Movie Night Section from blocking hero section
+window.addEventListener('DOMContentLoaded', function() {
+  var hero = document.querySelector('.hero-section');
+  var movieNight = document.getElementById('movie-night-section');
+  function updatePointerEvents() {
+    var heroRect = hero.getBoundingClientRect();
+    var movieNightRect = movieNight.getBoundingClientRect();
+    if (movieNightRect.top < heroRect.bottom) {
+      movieNight.style.pointerEvents = 'none';
+    } else {
+      movieNight.style.pointerEvents = '';
+    }
+  }
+  window.addEventListener('scroll', updatePointerEvents);
+  window.addEventListener('resize', updatePointerEvents);
+  updatePointerEvents();
+});
+</script>
+</body>
+</html>

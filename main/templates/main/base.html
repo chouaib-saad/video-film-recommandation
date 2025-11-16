@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>CINEMATICT</title>
+    <style>
+      :root {
+        --primary: #e50914;
+        --secondary: #b81d24;
+        --dark: #141414;
+        --light: #f5f5f1;
+      }
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--dark);
+        color: var(--light);
+        overflow-x: hidden;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      .cinematic-font {
+        font-family: 'Bebas Neue', cursive;
+        letter-spacing: 2px;
+      }
+      .navbar {
+        background: linear-gradient(90deg, #141414 60%, #e50914 100%);
+        border-bottom: 2px solid var(--primary);
+      }
+      .navbar-brand, .nav-link, .cinematic-font {
+        color: var(--primary) !important;
+      }
+      .navbar-brand {
+        font-size: 2.2rem;
+        font-family: 'Bebas Neue', cursive;
+        letter-spacing: 3px;
+        font-weight: bold;
+      }
+      .nav-link {
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+        text-shadow: 0 0 10px #e50914;
+      }
+      .btn, .btn-success {
+        background: linear-gradient(90deg, #e50914 60%, #b81d24 100%);
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        box-shadow: 0 4px 14px 0 rgba(229,9,20,0.15);
+        transition: background 0.3s, color 0.3s;
+      }
+      .btn:hover, .btn-success:hover {
+        background: #fff;
+        color: #e50914;
+      }
+      .dropdown-menu {
+        background: #1a1a1a;
+        border: 1px solid #e50914;
+      }
+      .dropdown-item {
+        color: #e50914;
+      }
+      .dropdown-item:hover {
+        background: #e50914;
+        color: #fff;
+      }
+      .bg-black {
+        background-color: #141414 !important;
+      }
+      .text-red-600 {
+        color: #e50914 !important;
+      }
+    </style>
+
+  </head>
+  <body>
+        <nav class="navbar navbar-expand-lg navbar-dark text-white" style="background-color: #000; background-image:linear-gradient(#414141,#000000)">
+      <a class="navbar-brand cinematic-font" href="{% url 'main:home' %}">CINEMATIC </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+
+         <!--  <li class="nav-item active">
+            <a class="nav-link" href="{% url 'main:home' %}">Home <span class="sr-only">(current)</span></a>
+          </li> -->
+         <!--  <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li> -->
+          <!-- ADD MOVIE LINK BUTTON -->
+          {% if request.user.is_authenticated %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'main:add_movies' %}">Add Movies</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'main:favourites' %}">Favourites</a>
+            </li>
+          {% endif %}
+
+        </ul>
+        <ul class="navbar-nav ml-auto">
+          {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              {{ user.username }}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+
+              <a class="dropdown-item" href="{% url 'main:profile' %}">Profile</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="{% url 'accounts:logout' %}">Logout</a>
+            </div>
+          </li>
+          {% endif %}
+        
+          {% if user.is_authenticated %}
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      {% block content %}
+      {% endblock %}
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  </body>
+</html>
